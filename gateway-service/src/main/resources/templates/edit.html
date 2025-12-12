@@ -1,0 +1,33 @@
+<div class="container mt-5">
+    <h2>프로젝트 수정</h2>
+
+    <input id="title" class="form-control mb-2">
+    <textarea id="description" class="form-control mb-2" rows="4"></textarea>
+    <input id="deadline" type="date" class="form-control mb-2">
+
+    <button class="btn btn-warning" onclick="update()">수정</button>
+</div>
+
+<script>
+    const id = [[${id}]];
+
+    fetch(`http://localhost:8080/api/projects/${id}`)
+        .then(res => res.json())
+        .then(p => {
+            title.value = p.title;
+            description.value = p.description;
+            deadline.value = p.deadline;
+        });
+
+    function update() {
+        fetch(`http://localhost:8080/api/projects/${id}`, {
+            method: "PUT",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({
+                title: title.value,
+                description: description.value,
+                deadline: deadline.value
+            })
+        }).then(() => location.href = "/projects");
+    }
+</script>

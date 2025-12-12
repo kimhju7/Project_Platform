@@ -1,0 +1,25 @@
+<div class="container mt-5">
+    <h2>프로젝트 등록</h2>
+
+    <input id="title" class="form-control mb-2" placeholder="제목">
+    <textarea id="description" class="form-control mb-2" rows="4" placeholder="설명"></textarea>
+    <input id="deadline" type="date" class="form-control mb-2">
+
+    <button class="btn btn-primary" onclick="save()">등록</button>
+</div>
+
+<script>
+    function save() {
+        const data = {
+            title: title.value,
+            description: description.value,
+            deadline: deadline.value
+        };
+
+        fetch("http://localhost:8080/api/projects", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify(data)
+        }).then(() => location.href = "/projects");
+    }
+</script>

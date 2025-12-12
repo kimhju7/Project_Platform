@@ -1,0 +1,25 @@
+<div class="container mt-5">
+    <h2 id="title"></h2>
+    <p id="desc"></p>
+    <p><b>마감일:</b> <span id="deadline"></span></p>
+
+    <button class="btn btn-danger" onclick="del()">삭제</button>
+</div>
+
+<script>
+    const id = [[${id}]];
+
+    fetch(`http://localhost:8080/api/projects/${id}`)
+        .then(res => res.json())
+        .then(p => {
+            title.innerText = p.title;
+            desc.innerText = p.description;
+            deadline.innerText = p.deadline;
+        });
+
+    function del() {
+        fetch(`http://localhost:8080/api/projects/${id}`, {
+            method: "DELETE"
+        }).then(() => location.href = "/projects");
+    }
+</script>

@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>WE-Meet 플랫폼</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            min-height: 100vh;
+            background-color: #f5f8fc;
+            font-family: "Spoqa Han Sans Neo", "Noto Sans KR", system-ui, sans-serif;
+            color: #0f1d3b;
+        }
+        .app-shell {
+            background: #fff;
+            box-shadow: 0 10px 40px rgba(15, 29, 59, 0.05);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+        .top-bar {
+            background: #fff;
+            border-bottom: 1px solid #e2e6ef;
+            padding: 12px 32px;
+        }
+        .top-bar .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 32px;
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            color: #0f1d3b;
+        }
+        .brand .logo-badge {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #1c6ede, #6e8cfe);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            color: #fff;
+        }
+        .brand .title {
+            font-size: 1.1rem;
+            letter-spacing: 0.05em;
+        }
+        .top-bar nav {
+            flex: 2;
+        }
+        .hero-section {
+            padding: 60px 5%;
+            display: flex;
+            gap: 40px;
+            align-items: center;
+        }
+        .hero-text h1 {
+            font-size: 2.75rem;
+            margin-bottom: 20px;
+        }
+        .hero-text p {
+            font-size: 1.1rem;
+            color: #4f5d7a;
+            margin-bottom: 25px;
+        }
+        .hero-actions {
+            display: flex;
+            gap: 12px;
+        }
+        .hero-actions .btn-primary {
+            background: linear-gradient(135deg, #1c6ede, #8e9ef5);
+            border: none;
+            padding: 12px 28px;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+        .hero-actions .btn-outline {
+            border: 1px solid #c9d2ea;
+            color: #233260;
+            background: #fff;
+            border-radius: 8px;
+            padding: 12px 28px;
+            font-weight: 600;
+        }
+        .hero-image {
+            flex: 1;
+            text-align: right;
+        }
+        .hero-image img {
+            max-width: 100%;
+            border-radius: 18px;
+        }
+        .info-cards {
+            margin: 0 5%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 18px;
+            padding-bottom: 40px;
+        }
+        .info-card {
+            background: #fff;
+            border-radius: 18px;
+            padding: 24px;
+            border: 1px solid #e6eaf5;
+            box-shadow: 0 15px 30px rgba(15, 29, 59, 0.05);
+        }
+        .info-card h5 {
+            font-size: 1.05rem;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+        .info-card p {
+            color: #4f5d7a;
+            font-size: 0.95rem;
+        }
+        .info-card-link {
+            display: block;
+            text-decoration: none;
+            color: inherit;
+        }
+        .info-card {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            cursor: pointer;
+        }
+        .info-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 40px rgba(15, 29, 59, 0.18);
+        }
+        .info-card .card-link {
+            display: inline-flex;
+            margin-top: 12px;
+        }
+        .info-card .card-link svg {
+            width: 20px;
+            height: 20px;
+            color: #1c6ede;
+        }
+        .footer {
+            background: #232b3f;
+            color: #d5dbe7;
+            padding: 32px 5%;
+            font-size: 0.9rem;
+        }
+        .footer a {
+            color: #fff;
+            text-decoration: none;
+        }
+        .footer .partner {
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .login-actions {
+            display: flex;
+            gap: 16px;
+            font-size: 0.95rem;
+        }
+        .login-actions a {
+            color: #0f1d3b;
+            text-decoration: none;
+            padding: 6px 14px;
+            border-radius: 6px;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            transition: background 0.2s ease;
+        }
+        .login-actions a:first-child {
+            background: transparent;
+            border-color: rgba(15, 29, 59, 0.2);
+        }
+        .login-actions a:last-child {
+            background: #0f1d3b;
+            color: #fff;
+            border-color: #0f1d3b;
+        }
+        .login-actions a:hover {
+            opacity: 0.9;
+        }
+        .top-bar nav {
+            flex: 1.5;
+        }
+        .nav-list {
+            display: flex;
+            justify-content: center;
+            gap: 34px;
+            padding: 0;
+            margin: 0;
+            list-style: none;
+        }
+        .nav-item {
+            position: relative;
+            padding: 14px 0;
+        }
+        .nav-item > a {
+            color: #101840;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 0.95rem;
+        }
+        .sub-menu {
+            position: absolute;
+            top: 80%;
+            left: 0;
+            background: #fff;
+            min-width: 160px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(15, 29, 59, 0.15);
+            padding: 12px 0;
+            border: 1px solid #e6eaf5;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+            z-index: 10;
+        }
+        .sub-menu li + li {
+            margin-top: 8px;
+        }
+        .sub-menu a {
+            display: block;
+            padding: 8px 20px;
+            color: #233260;
+            text-decoration: none;
+            font-size: 0.95rem;
+        }
+        .nav-item:hover .sub-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid py-4">
+        <div class="app-shell">
+            <header class="top-bar">
+                <div class="nav-inner">
+                    <div class="brand">
+                        <div class="logo-badge">W</div>
+                        <div class="title">WE-Meet</div>
+                    </div>
+                    <nav>
+                        <ul class="nav-list">
+                            <li class="nav-item">
+                                <a href="#we-meet" class="nav-link">WE-Meet</a>
+                                <ul class="sub-menu">
+                                    <li><a href="#overview">사업개요</a></li>
+                                    <li><a href="#apply">참가신청</a></li>
+                                </ul>
+                            </li>
+                            <li class="nav-item">
+                                <a href="#projects" class="nav-link">프로젝트</a>
+                                <ul class="sub-menu">
+                                    <li><a href="/projects">프로젝트</a></li>
+                                    <li><a href="#certificate">인증서발급</a></li>
+                                </ul>
+                            </li>
+                            <li class="nav-item">
+                                <a href="#info" class="nav-link">정보마당</a>
+                                <ul class="sub-menu">
+                                    <li><a href="#notices">공지사항</a></li>
+                                    <li><a href="#resources">자료실</a></li>
+                                </ul>
+                            </li>
+                            <li class="nav-item">
+                                <a href="#support" class="nav-link">고객지원</a>
+                                <ul class="sub-menu">
+                                    <li><a href="#support-center">고객지원</a></li>
+                                    <li><a href="#faq">FAQ</a></li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </nav>
+                    <div class="login-actions">
+                        <a href="/login">로그인</a>
+                        <a href="/sign-up">회원가입</a>
+                    </div>
+                </div>
+            </header>
+            <main>
+                <section class="hero-section">
+                    <div class="hero-text" style="flex: 1;">
+                        <p style="font-size: 1rem; letter-spacing: .1em; text-transform: uppercase; color: #8a99c4; margin-bottom: 10px;">WE-Meet Overview</p>
+                        <h1>WE-Meet 대학생 일경험 플랫폼</h1>
+                        <p>대학생과 기업을 이어주는 위밋 플랫폼에서 실무 프로젝트, 팀 블로그, 경험 공유까지 다양한 프로그램을 만나보세요.</p>
+                        <div class="hero-actions">
+                            <button class="btn btn-primary">프로젝트 보기</button>
+                            <button class="btn btn-outline">참여 신청</button>
+                        </div>
+                    </div>
+                    <div class="hero-image">
+                        <img src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=900&q=80" alt="팀 미팅 이미지">
+                    </div>
+                </section>
+                <section>
+                    <div class="info-cards">
+                        <article class="info-card">
+                            <h5>WE-Meet 소개</h5>
+                            <p>플랫폼과 프로그램 전반을 소개하며, 대학생과 기업이 함께 성장하는 프로세스를 안내합니다.</p>
+                        </article>
+                        <article class="info-card">
+                            <h5>프로젝트 목록</h5>
+                            <p>기업이 제안한 실습 프로젝트들을 탐색하고 주요 조건을 확인할 수 있습니다.</p>
+                        </article>
+                        <article class="info-card">
+                            <h5>팀블로그</h5>
+                            <p>참여자들이 경험과 산출물을 기록하는 공간으로, 협업의 흐름을 살펴보세요.</p>
+                        </article>
+                        <a href="/offer" class="info-card-link">
+                            <article class="info-card">
+                                <h5>프로젝트 제안하기</h5>
+                                <p>기업은 팀을 모집하여 프로젝트를 제안하고, 학생은 포트폴리오를 제시할 수 있습니다.</p>
+                            </article>
+                        </a>
+                        <article class="info-card">
+                            <h5>프로젝트 참여하기</h5>
+                            <p>진행 중인 프로젝트에 지원하고, 학습 경험을 확장하며 실무 이력을 쌓으세요.</p>
+                        </article>
+                    </div>
+                </section>
+            </main>
+            <footer class="footer">
+                <div class="d-flex flex-wrap justify-content-between">
+                    <div>
+                        <p class="partner">주최 & 운영</p>
+                        <p>대한상공회의소 · 교육부</p>
+                        <p>대표번호: 02-6002-3794 · 02-6002-3793</p>
+                    </div>
+                    <div class="text-end">
+                        <p>운영시간: 평일 09:00 ~ 18:00 / 이메일: wemeet@kobiz.kr</p>
+                        <p>Copyright © KOCEI. ALL RIGHTS RESERVED.</p>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>
+</body>
+</html>
